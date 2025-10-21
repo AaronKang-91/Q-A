@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q&A 게시판</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💬 Q&A 게시판</h1>
+            <p class="subtitle">궁금한 점을 질문하고 답변을 받아보세요</p>
+        </header>
+
+        <!-- 질문 작성 폼 -->
+        <section class="write-section">
+            <button class="btn-primary" id="toggleFormBtn">✏️ 새 질문 작성</button>
+            
+            <div class="question-form hidden" id="questionForm">
+                <h2>질문 작성하기</h2>
+                <div class="form-group">
+                    <label for="questionTitle">제목</label>
+                    <input type="text" id="questionTitle" placeholder="질문의 제목을 입력하세요" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="questionAuthor">작성자</label>
+                    <input type="text" id="questionAuthor" placeholder="이름을 입력하세요" maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="questionContent">내용</label>
+                    <textarea id="questionContent" rows="6" placeholder="질문 내용을 자세히 작성해주세요"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" id="submitQuestion">질문 등록</button>
+                    <button class="btn-secondary" id="cancelQuestion">취소</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 검색 및 필터 -->
+        <section class="filter-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 질문 검색...">
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">전체</button>
+                <button class="filter-btn" data-filter="answered">답변 완료</button>
+                <button class="filter-btn" data-filter="unanswered">미답변</button>
+            </div>
+        </section>
+
+        <!-- 질문 목록 -->
+        <section class="questions-section">
+            <div class="questions-header">
+                <h2>질문 목록</h2>
+                <span id="questionCount" class="count-badge">0개의 질문</span>
+            </div>
+            <div id="questionsList" class="questions-list">
+                <!-- 질문들이 여기에 동적으로 추가됩니다 -->
+            </div>
+        </section>
+
+        <!-- 질문 상세보기 모달 -->
+        <div class="modal hidden" id="questionModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle"></h2>
+                    <button class="close-btn" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="question-meta">
+                        <span class="author" id="modalAuthor"></span>
+                        <span class="date" id="modalDate"></span>
+                    </div>
+                    <div class="question-content" id="modalContent"></div>
+                    
+                    <!-- 답변 목록 -->
+                    <div class="answers-section">
+                        <h3>답변 <span id="answerCount" class="count-badge">0</span></h3>
+                        <div id="answersList" class="answers-list">
+                            <!-- 답변들이 여기에 추가됩니다 -->
+                        </div>
+                    </div>
+
+                    <!-- 답변 작성 폼 -->
+                    <div class="answer-form">
+                        <h3>답변 작성하기</h3>
+                        <div class="form-group">
+                            <input type="text" id="answerAuthor" placeholder="작성자 이름" maxlength="20">
+                        </div>
+                        <div class="form-group">
+                            <textarea id="answerContent" rows="4" placeholder="답변을 작성해주세요"></textarea>
+                        </div>
+                        <button class="btn-primary" id="submitAnswer">답변 등록</button>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn-danger" id="deleteQuestion">질문 삭제</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
